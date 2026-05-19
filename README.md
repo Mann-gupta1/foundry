@@ -54,8 +54,8 @@ make lint && make test
 ### Prerequisites
 
 - Python **3.10+**
-- (Optional) Node 18+ for the control-plane UI
-- (Optional) Docker for monitoring / Vault stacks
+- Node 18+ for the control-plane UI
+- Docker for monitoring / Vault stacks
 
 ### 1. Clone and install
 
