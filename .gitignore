@@ -48,6 +48,8 @@ Thumbs.db
 ui/node_modules/
 ui/.next/
 ui/out/
+ui/tsconfig.tsbuildinfo
+ui/*.tsbuildinfo
 
 # Terraform
 infra/terraform/.terraform/
@@ -56,7 +58,7 @@ infra/terraform/.terraform/
 
 # Logs
 *.log
-logs/
+/logs/
 
 # Colab
 .drive/

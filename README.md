@@ -225,53 +225,6 @@ See [`docs/deepspeed_guide.md`](docs/deepspeed_guide.md) — full launch script 
 
 ---
 
-## Project layout
-
-```
-foundry/
-├── src/foundry/              # 29 .py modules — the platform
-│   ├── data/                 # ingest, filter, synthesize, annotate
-│   ├── training/             # train_unsloth, checkpoint, benchmark_peft
-│   ├── tracking/             # wandb_logger, mlflow_logger
-│   ├── eval/                 # domain, eleuther, judge, regression_guard
-│   ├── safety/               # prompt_guard, llama_guard, refusal_suite
-│   ├── serving/              # serve_vllm, router, triton, gRPC proto
-│   ├── infrastructure/       # cost_estimator
-│   └── utils/                # config_loader
-├── tests/
-│   ├── unit/                 # 20 unit test files
-│   ├── integration/          # full e2e pipeline test
-│   └── fixtures/             # sample_config, sample_data
-├── config/                   # 7 YAML/JSON configs
-├── notebooks/                # 4 Colab notebooks
-├── scripts/                  # 5 shell + python scripts
-├── k8s/foundry/              # Helm chart (Chart, values, 4 templates)
-├── infra/
-│   ├── terraform/            # 6 .tf files
-│   └── pulumi/               # Pulumi alternative
-├── monitoring/               # Prometheus + Grafana (3 dashboards)
-├── vault/                    # Vault dev stack + init
-├── ui/                       # Next.js 14 control plane (7 routes)
-└── docs/                     # 8 markdown docs + 2 architecture diagrams
-```
-
----
-
-## Why I built this
-
-Most "MLOps" tutorials stop after a single `model.fit()`. Real teams need:
-
-- reproducible data versioning
-- safe-by-default fine-tuning that can run on **a free T4**
-- evaluation harness with a regression gate before promotion
-- A/B + shadow serving with rollback
-- observable, alerting infrastructure
-- a UI an operator can actually use
-
-I wanted to prove the entire surface area can be assembled with **zero recurring cost** and zero proprietary dependencies. This repo is that proof.
-
----
-
 ## License
 
 [MIT](LICENSE) — use it, fork it, ship it. Attribution appreciated but not required.
