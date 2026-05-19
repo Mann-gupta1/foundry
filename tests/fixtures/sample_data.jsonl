@@ -1,0 +1,3 @@
+{"instruction": "What is LoRA?", "response": "Low-Rank Adaptation is a parameter-efficient fine-tuning method."}
+{"instruction": "Explain QLoRA briefly.", "response": "QLoRA combines 4-bit NF4 quantization with LoRA."}
+{"instruction": "What does DoRA add?", "response": "DoRA decomposes weights into magnitude and direction for better quality."}

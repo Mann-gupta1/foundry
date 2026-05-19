@@ -1,0 +1,52 @@
+{
+  "title": "Foundry — Inference",
+  "uid": "foundry-inference",
+  "tags": ["foundry", "inference"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {"from": "now-15m", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Request Rate (req/s)",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [{"expr": "foundry:requests:rate1m", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Latency P50/P95/P99",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "foundry:latency_seconds:p50", "refId": "P50", "legendFormat": "p50"},
+        {"expr": "foundry:latency_seconds:p95", "refId": "P95", "legendFormat": "p95"},
+        {"expr": "foundry:latency_seconds:p99", "refId": "P99", "legendFormat": "p99"}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Token Throughput (tok/s)",
+      "gridPos": {"x": 0, "y": 8, "w": 8, "h": 6},
+      "targets": [{"expr": "rate(foundry_tokens_generated_total[1m])", "refId": "A"}]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Error Rate",
+      "gridPos": {"x": 8, "y": 8, "w": 8, "h": 6},
+      "targets": [{"expr": "rate(foundry_errors_total[5m]) / rate(foundry_requests_total[5m])", "refId": "A"}],
+      "fieldConfig": {"defaults": {"unit": "percentunit"}}
+    },
+    {
+      "id": 5,
+      "type": "piechart",
+      "title": "Traffic split (A/B/Shadow)",
+      "gridPos": {"x": 16, "y": 8, "w": 8, "h": 6},
+      "targets": [{"expr": "sum by (model) (rate(foundry_requests_total[5m]))", "refId": "A"}]
+    }
+  ]
+}

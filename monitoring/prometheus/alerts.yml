@@ -1,0 +1,16 @@
+groups:
+  - name: foundry
+    rules:
+      - alert: HighInferenceLatency
+        expr: histogram_quantile(0.99, rate(foundry_request_latency_seconds_bucket[5m])) > 0.2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "P99 latency above 200ms"
+
+      - alert: TrainingJobFailed
+        expr: foundry_training_failed == 1
+        for: 1m
+        labels:
+          severity: critical

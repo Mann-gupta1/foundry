@@ -1,0 +1,54 @@
+{
+  "title": "Foundry — Training",
+  "uid": "foundry-training",
+  "tags": ["foundry", "training"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Training Loss",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [{"expr": "foundry:training_loss:5m", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Learning Rate",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [{"expr": "foundry_learning_rate", "refId": "A"}]
+    },
+    {
+      "id": 3,
+      "type": "gauge",
+      "title": "GPU Utilization %",
+      "gridPos": {"x": 0, "y": 8, "w": 8, "h": 6},
+      "targets": [{"expr": "foundry:gpu_utilization:5m", "refId": "A"}]
+    },
+    {
+      "id": 4,
+      "type": "gauge",
+      "title": "GPU Memory Used %",
+      "gridPos": {"x": 8, "y": 8, "w": 8, "h": 6},
+      "targets": [{"expr": "foundry:gpu_memory_used_pct", "refId": "A"}]
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Steps Completed",
+      "gridPos": {"x": 16, "y": 8, "w": 8, "h": 6},
+      "targets": [{"expr": "foundry_training_step", "refId": "A"}]
+    },
+    {
+      "id": 6,
+      "type": "logs",
+      "title": "Sample Generations",
+      "gridPos": {"x": 0, "y": 14, "w": 24, "h": 8},
+      "targets": [{"expr": "{job=\"foundry-train\"} |~ \"sample\"", "refId": "A"}]
+    }
+  ]
+}

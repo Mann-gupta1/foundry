@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+*.egg
+
+# Tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Data & outputs
+data/raw/
+data/processed/
+data/synthetic/
+outputs/
+results/
+mlruns/
+mlflow.db
+wandb/
+.dvc/cache/
+.dvc/tmp/
+
+# Models & checkpoints
+*.pt
+*.bin
+*.safetensors
+checkpoints/
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Node (UI)
+ui/node_modules/
+ui/.next/
+ui/out/
+
+# Terraform
+infra/terraform/.terraform/
+*.tfstate
+*.tfstate.*
+
+# Logs
+*.log
+logs/
+
+# Colab
+.drive/
+
+# Secrets
+.env.local
+secrets/

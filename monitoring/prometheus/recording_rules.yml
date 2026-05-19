@@ -1,0 +1,30 @@
+groups:
+  - name: foundry_inference
+    interval: 30s
+    rules:
+      - record: foundry:requests:rate1m
+        expr: rate(foundry_requests_total[1m])
+
+      - record: foundry:requests:rate5m
+        expr: rate(foundry_requests_total[5m])
+
+      - record: foundry:latency_seconds:p50
+        expr: histogram_quantile(0.50, rate(foundry_request_latency_seconds_bucket[5m]))
+
+      - record: foundry:latency_seconds:p95
+        expr: histogram_quantile(0.95, rate(foundry_request_latency_seconds_bucket[5m]))
+
+      - record: foundry:latency_seconds:p99
+        expr: histogram_quantile(0.99, rate(foundry_request_latency_seconds_bucket[5m]))
+
+  - name: foundry_training
+    interval: 60s
+    rules:
+      - record: foundry:training_loss:5m
+        expr: avg_over_time(foundry_training_loss[5m])
+
+      - record: foundry:gpu_utilization:5m
+        expr: avg_over_time(DCGM_FI_DEV_GPU_UTIL[5m])
+
+      - record: foundry:gpu_memory_used_pct
+        expr: 100 * DCGM_FI_DEV_FB_USED / (DCGM_FI_DEV_FB_USED + DCGM_FI_DEV_FB_FREE)

@@ -1,0 +1,30 @@
+program: src/foundry/training/train_unsloth.py
+method: bayes
+metric:
+  name: eval/loss
+  goal: minimize
+
+parameters:
+  learning_rate:
+    distribution: log_uniform_values
+    min: 0.00001
+    max: 0.001
+  lora_r:
+    values: [8, 16, 32, 64]
+  lora_alpha:
+    values: [8, 16, 32, 64, 128]
+  lora_dropout:
+    distribution: uniform
+    min: 0.0
+    max: 0.2
+  batch_size:
+    values: [1, 2, 4]
+  gradient_accumulation_steps:
+    values: [2, 4, 8, 16]
+
+early_terminate:
+  type: hyperband
+  min_iter: 50
+  eta: 3
+
+run_cap: 10

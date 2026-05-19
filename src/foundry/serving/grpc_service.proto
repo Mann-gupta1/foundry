@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package foundry.serving;
+
+service Generation {
+  rpc Generate(GenerateRequest) returns (GenerateResponse);
+  rpc GenerateStream(GenerateRequest) returns (stream GenerateChunk);
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message GenerateRequest {
+  string prompt = 1;
+  int32 max_tokens = 2;
+  float temperature = 3;
+  float top_p = 4;
+  int32 top_k = 5;
+  repeated string stop = 6;
+  string adapter = 7;
+  string request_id = 8;
+}
+
+message GenerateResponse {
+  string text = 1;
+  int32 prompt_tokens = 2;
+  int32 completion_tokens = 3;
+  string finish_reason = 4;
+  string request_id = 5;
+}
+
+message GenerateChunk {
+  string token = 1;
+  bool finished = 2;
+  string finish_reason = 3;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;
+  string version = 2;
+  bool gpu_available = 3;
+}

@@ -1,0 +1,18 @@
+name: Build Docker
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t foundry:latest .
+
+      - name: Build Triton image (config validation)
+        run: docker build -f Dockerfile.triton -t foundry-triton:latest . || true

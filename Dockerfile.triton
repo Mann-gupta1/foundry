@@ -1,0 +1,10 @@
+# Triton Inference Server (coded, documented — not run by default)
+# Requires GPU 24GB+
+# docker run --gpus all -p8000:8000 -p8001:8001 -p8002:8002 \
+#   -v $(pwd)/src/foundry/serving/triton_config:/models \
+#   nvcr.io/nvidia/tritonserver:24.01-trtllm-python-py3 \
+#   tritonserver --model-repository=/models
+
+FROM nvcr.io/nvidia/tritonserver:24.01-py3
+COPY src/foundry/serving/triton_config /models/foundry_llm/1
+EXPOSE 8000 8001 8002

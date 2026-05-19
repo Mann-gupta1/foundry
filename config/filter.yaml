@@ -1,0 +1,4 @@
+max_perplexity: 150
+dedup_threshold: 0.9
+target_language: en
+min_text_length: 20

@@ -1,0 +1,51 @@
+{
+  "title": "Foundry — System",
+  "uid": "foundry-system",
+  "tags": ["foundry", "system"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "CPU Usage",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [{"expr": "100 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[1m])) * 100", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Memory Used",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [{"expr": "node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes", "refId": "A"}],
+      "fieldConfig": {"defaults": {"unit": "bytes"}}
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Disk Used %",
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "targets": [{"expr": "100 * (1 - node_filesystem_avail_bytes / node_filesystem_size_bytes)", "refId": "A"}]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Network I/O",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "rate(node_network_receive_bytes_total[1m])", "refId": "RX", "legendFormat": "rx"},
+        {"expr": "rate(node_network_transmit_bytes_total[1m])", "refId": "TX", "legendFormat": "tx"}
+      ]
+    },
+    {
+      "id": 5,
+      "type": "gauge",
+      "title": "GPU Temperature",
+      "gridPos": {"x": 0, "y": 16, "w": 8, "h": 6},
+      "targets": [{"expr": "DCGM_FI_DEV_GPU_TEMP", "refId": "A"}]
+    }
+  ]
+}

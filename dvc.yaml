@@ -1,0 +1,25 @@
+stages:
+  ingest:
+    cmd: python -m foundry.data.ingest --input-dir data/samples --output-dir data/raw
+    deps:
+      - data/samples
+      - src/foundry/data/ingest.py
+    outs:
+      - data/raw
+
+  filter:
+    cmd: python -m foundry.data.filter --input-dir data/raw --output-dir data/processed --mock
+    deps:
+      - data/raw
+      - config/filter.yaml
+      - src/foundry/data/filter.py
+    outs:
+      - data/processed
+
+  synthesize:
+    cmd: python -m foundry.data.synthesize --input-dir data/processed --output-dir data/synthetic --mock
+    deps:
+      - data/processed
+      - src/foundry/data/synthesize.py
+    outs:
+      - data/synthetic

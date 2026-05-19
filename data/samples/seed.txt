@@ -1,0 +1,2 @@
+Foundry is a production-grade LLM fine-tuning platform.
+It covers data curation, training, evaluation, and serving.

@@ -1,0 +1,5 @@
+{"question": "What is LoRA?", "answer": "Low-Rank Adaptation", "id": "q001"}
+{"question": "What does QLoRA use?", "answer": "4-bit quantization", "id": "q002"}
+{"question": "What is MLflow used for?", "answer": "experiment tracking and model registry", "id": "q003"}
+{"question": "What is vLLM?", "answer": "high-throughput LLM inference server", "id": "q004"}
+{"question": "What does DVC version?", "answer": "datasets and large files", "id": "q005"}

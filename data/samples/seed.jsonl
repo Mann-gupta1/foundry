@@ -1,0 +1,3 @@
+{"text": "Machine learning is a subset of artificial intelligence.", "source": "seed", "type": "definition"}
+{"text": "Fine-tuning adapts a pretrained model to a specific task.", "source": "seed", "type": "definition"}
+{"text": "LoRA reduces trainable parameters by injecting low-rank matrices.", "source": "seed", "type": "technical"}
